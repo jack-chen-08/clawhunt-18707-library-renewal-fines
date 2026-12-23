@@ -1,0 +1,94 @@
+:root {
+  color-scheme: light;
+  font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+}
+body {
+  margin: 0;
+  background: #f5f7fa;
+  color: #1f2933;
+}
+.app {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 24px;
+}
+h1 {
+  font-size: 22px;
+  margin: 0 0 16px;
+}
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.tabs button {
+  border: 1px solid #cbd2d9;
+  background: #fff;
+  padding: 6px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.tabs button[aria-selected='true'] {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #fff;
+}
+.toolbar {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  font-size: 14px;
+}
+th,
+td {
+  border-bottom: 1px solid #e4e7eb;
+  padding: 8px 10px;
+  text-align: left;
+}
+th {
+  background: #f0f4f8;
+  font-weight: 600;
+}
+td button {
+  border: 1px solid #2563eb;
+  background: #fff;
+  color: #2563eb;
+  border-radius: 4px;
+  padding: 4px 10px;
+  cursor: pointer;
+  margin-right: 6px;
+}
+td button:focus-visible,
+.tabs button:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 1px;
+}
+td button:disabled {
+  border-color: #cbd2d9;
+  color: #9aa5b1;
+  cursor: not-allowed;
+}
+.error {
+  color: #b91c1c;
+  background: #fee2e2;
+  border: 1px solid #fecaca;
+  border-radius: 6px;
+  padding: 8px 12px;
+}
+.ok {
+  color: #046c4e;
+  background: #def7ec;
+  border: 1px solid #bcf0da;
+  border-radius: 6px;
+  padding: 8px 12px;
+}
+.empty {
+  color: #616e7c;
+  padding: 16px 0;
+}

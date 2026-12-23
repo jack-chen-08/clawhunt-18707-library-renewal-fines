@@ -1,0 +1,11 @@
+node_modules/
+.work/
+.workverify/
+.workvariant/
+dist/
+*.db
+*.db-shm
+*.db-wal
+test-results/
+playwright-report/
+evidence/vitest_ref.json

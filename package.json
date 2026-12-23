@@ -1,0 +1,32 @@
+{
+  "name": "library-renewal-fines",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "B5 功能开发·React + Node·中等：图书借阅系统——预约续借与滞纳金",
+  "scripts": {
+    "test:starter": "APP_DIR=starter/library vitest run --reporter=verbose",
+    "test:ref": "bash scripts/make_ref.sh && APP_DIR=.work/library vitest run --reporter=verbose",
+    "test:ref:json": "bash scripts/make_ref.sh && APP_DIR=.work/library vitest run --reporter=json --outputFile=evidence/vitest_ref.json",
+    "web:build": "vite build --config starter/library/web/vite.config.ts",
+    "web:build:ref": "bash scripts/make_ref.sh && vite build --config .work/library/web/vite.config.ts",
+    "web:preview": "vite preview --config .work/library/web/vite.config.ts",
+    "e2e": "playwright test --config e2e/playwright.config.ts",
+    "verify": "python3 rubric/verify_delivery.py"
+  },
+  "dependencies": {
+    "better-sqlite3": "11.10.0",
+    "express": "4.19.2",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.49.1",
+    "@types/node": "^22.20.8",
+    "@vitejs/plugin-react": "4.3.4",
+    "supertest": "7.0.0",
+    "typescript": "5.6.3",
+    "vite": "5.2.14",
+    "vitest": "2.1.8"
+  }
+}

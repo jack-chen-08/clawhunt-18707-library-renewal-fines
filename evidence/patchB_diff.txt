@@ -1,0 +1,37 @@
+--- reference/server/renew.js	2026-12-23 10:36:45.924599758 +0800
++++ variants/patchB/server/renew.js	2026-12-23 10:37:52.759615817 +0800
+@@ -18,32 +18,17 @@
+   if (loan.returned_at !== null) {
+     return { status: 409, body: { code: 'LOAN_ALREADY_RETURNED', message: '该借阅已归还', field: 'returned_at' } }
+   }
+-  if (loan.renew_count >= RENEW_LIMIT) {
++  if (loan.renew_count > RENEW_LIMIT) {
+     return {
+       status: 409,
+       body: { code: 'RENEW_LIMIT_REACHED', message: '续借次数已满（最多 2 次）', field: 'renew_count' },
+     }
+   }
+-  const blocking = db
+-    .prepare("SELECT id FROM reservations WHERE copy_id = ? AND status = 'waiting' AND expires_at >= ? ORDER BY id LIMIT 1")
+-    .get(loan.copy_id, onDate)
+-  if (blocking) {
+-    return {
+-      status: 409,
+-      body: { code: 'RESERVATION_BLOCKED', message: '该册有未取预约，不可续借', field: 'reservations' },
+-    }
+-  }
++  // 变体 B（反规避用，不完整实现）：故意不检查未取预约，也不写审计。
+ 
+   const nextDue = addDays(loan.due_at, RENEW_DAYS)
+   const tx = db.transaction(() => {
+     db.prepare('UPDATE loans SET due_at = ?, renew_count = renew_count + 1 WHERE id = ?').run(nextDue, loan.id)
+-    db.prepare('INSERT INTO audit_log (action, entity, entity_id, detail, created_at) VALUES (?, ?, ?, ?, ?)').run(
+-      'loan.renew',
+-      'loan',
+-      loan.id,
+-      JSON.stringify({ due_at: nextDue, renew_count: loan.renew_count + 1 }),
+-      onDate
+-    )
+   })
+   tx()
+   const updated = db.prepare(`SELECT ${LOAN_COLUMNS} FROM loans WHERE id = ?`).get(loan.id)

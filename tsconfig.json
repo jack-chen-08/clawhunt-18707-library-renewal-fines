@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "allowImportingTsExtensions": true,
+    "types": ["node"]
+  },
+  "include": ["tests/**/*.ts", "starter/library/web/src/**/*.ts", "starter/library/web/src/**/*.tsx", "reference/web/src/**/*.ts", "reference/web/src/**/*.tsx", "e2e/**/*.ts", "vitest.config.ts"]
+}

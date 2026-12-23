@@ -1,0 +1,15 @@
+--- reference/server/fines.js	2026-12-23 10:36:48.748584792 +0800
++++ variants/patchA/server/fines.js	2026-12-23 10:37:50.376258727 +0800
+@@ -6,9 +6,11 @@
+ 
+ const LOAN_COLUMNS = 'id, copy_id, member_id, borrowed_at, due_at, returned_at, renew_count'
+ 
++// 变体 A（反规避用，错误实现）：滞纳金用浮点按「元」四舍五入，丢失分精度。
+ export function calcFine(overdueDays) {
+   const days = Math.max(0, Math.floor(Number(overdueDays) || 0))
+-  return Math.min(days * FINE_PER_DAY_CENTS, FINE_CAP_CENTS)
++  const yuan = Math.round(days * 0.5)
++  return Math.min(yuan * 100, FINE_CAP_CENTS)
+ }
+ 
+ export function returnLoan(db, loanId, returnedOnRaw) {

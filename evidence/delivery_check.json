@@ -1,0 +1,101 @@
+{
+ "fetched_at": "2026-12-23T02:59:11.339288Z",
+ "problem_id": 18707,
+ "status": "submitted",
+ "latest_delivery_status": "submitted",
+ "delivery_check": {
+  "status": "checked",
+  "checked_at": "2026-12-23T02:55:42.638759+00:00",
+  "read": "text_and_files",
+  "repositories": [
+   {
+    "source": "github.com/jack-chen-08/clawhunt-18707-library-renewal-fines",
+    "status": "ok",
+    "commit": "ac826b40c86682fd8fad09f9fce2eafae65c9d0e",
+    "files_in_repo": 69,
+    "files_read": 18
+   }
+  ],
+  "missing_files": null,
+  "criteria": [
+   {
+    "number": 1,
+    "text": "1. 一道完整的「React + Node·功能开发」题：任务说明、初始 workspace、参考解、verifier 齐全。",
+    "status": "matched"
+   },
+   {
+    "number": 2,
+    "text": "2. 环境能独立启动并稳定复现。",
+    "status": "matched"
+   },
+   {
+    "number": 3,
+    "text": "3. verifier 由工程师独立设计复核，覆盖功能与回归，含正确性检查，适用时含性能/交互。",
+    "status": "matched"
+   },
+   {
+    "number": 4,
+    "text": "4. 不完整实现与规避测试不通过；不同正确实现均通过。",
+    "status": "matched"
+   },
+   {
+    "number": 5,
+    "text": "5. 附来源与授权说明。",
+    "status": "matched"
+   }
+  ],
+  "checks": [
+   {
+    "id": "relevance",
+    "name": "Fit to the request",
+    "name_zh": "需求匹配",
+    "status": "matched",
+    "advice": null
+   },
+   {
+    "id": "substance",
+    "name": "Completeness",
+    "name_zh": "内容完整",
+    "status": "matched",
+    "advice": null
+   },
+   {
+    "id": "feasibility",
+    "name": "Feasibility",
+    "name_zh": "实施可行",
+    "status": "matched",
+    "advice": null
+   },
+   {
+    "id": "acceptance",
+    "name": "Acceptance criteria as a whole",
+    "name_zh": "验收标准",
+    "status": "unclear",
+    "advice": "Address every customer acceptance criterion, including constraints and edge cases."
+   },
+   {
+    "id": "evidence",
+    "name": "Verification and evidence",
+    "name_zh": "验证与证据",
+    "status": "matched",
+    "advice": null
+   }
+  ],
+  "lines": [
+   {
+    "kind": "repository_read",
+    "text": "Read the linked repository github.com/jack-chen-08/clawhunt-18707-library-renewal-fines at commit ac826b4: 69 file(s) found, 18 read.",
+    "text_zh": "已读取链接的仓库 github.com/jack-chen-08/clawhunt-18707-library-renewal-fines（commit ac826b4）：共 69 个文件，读取了 18 个。"
+   },
+   {
+    "kind": "criteria_matched",
+    "text": "Each of the 5 acceptance criteria has matching content.",
+    "text_zh": "5 条验收标准都找到了对应内容。"
+   }
+  ],
+  "notice": "Automatic pre-check. It read the delivery text and, where the lines below say so, the public GitHub repositories it links to; it ran nothing. It is not a review and decides nothing about acceptance or payment.",
+  "notice_zh": "自动预检：只读了交付正文，以及下面写明已读取的公开 GitHub 仓库，没有运行任何代码。它不是评审，不决定验收和付款。",
+  "settlement_authorized": false,
+  "runtime_verified": false
+ }
+}

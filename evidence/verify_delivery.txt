@@ -11,7 +11,7 @@
 == 6/7 alt2（BigInt 版等价实现，应全绿）==
   passed=23/23 -> OK
 == 7/7 e2e ==
-  [1A[2K  6 passed (4.1s) -> OK
+  [1A[2K  6 passed (4.5s) -> OK
 == tests/e2e 清单校验 ==
   tests/e2e 校验通过 -> OK
 RESULT: PASS

@@ -1,18 +1,18 @@
 
  RUN  v2.1.8 /home/ubuntuuser/work/deliver_18707/library
 
- ✓ tests/library_feature.test.ts > 新功能：预约续借与滞纳金（12 条，starter 应全红） > F1-1 续借成功：到期日顺延 14 天、次数 +1、写审计
+ ✓ tests/library_feature.test.ts > 新功能：预约续借与滞纳金（12 条，starter 应全红） > F1-1 续借成功：到期日顺延 14 天、次数 +1、7 列齐全、写审计
  ✓ tests/library_feature.test.ts > 新功能：预约续借与滞纳金（12 条，starter 应全红） > F1-2 续借边界：可续 2 次，第 3 次 409 RENEW_LIMIT_REACHED
- ✓ tests/library_feature.test.ts > 新功能：预约续借与滞纳金（12 条，starter 应全红） > F1-3 续借错误码：不存在 404、已归还 409
- ✓ tests/library_feature.test.ts > 新功能：预约续借与滞纳金（12 条，starter 应全红） > F1-4 续借日期非法 422 DATE_INVALID
+ ✓ tests/library_feature.test.ts > 新功能：预约续借与滞纳金（12 条，starter 应全红） > F1-3 续借错误码：不存在 404、已归还 409（顺序先于次数满）、三条三键错误体
+ ✓ tests/library_feature.test.ts > 新功能：预约续借与滞纳金（12 条，starter 应全红） > F1-4 续借日期非法 422 DATE_INVALID（先于 404 判定）
  ✓ tests/library_feature.test.ts > 新功能：预约续借与滞纳金（12 条，starter 应全红） > F2-1 归还超期 3 天：滞纳金 150 分、写 fines、册回 available、写审计
- ✓ tests/library_feature.test.ts > 新功能：预约续借与滞纳金（12 条，starter 应全红） > F2-2 归还边界：到期日当日归还不产生滞纳金行
- ✓ tests/library_feature.test.ts > 新功能：预约续借与滞纳金（12 条，starter 应全红） > F2-3 归还错误码：不存在 404、重复归还 409
+ ✓ tests/library_feature.test.ts > 新功能：预约续借与滞纳金（12 条，starter 应全红） > F2-2 归还边界：到期日当日与提前归还都不产生滞纳金行
+ ✓ tests/library_feature.test.ts > 新功能：预约续借与滞纳金（12 条，starter 应全红） > F2-3 归还错误码：不存在 404、重复归还 409（含 message/field）
  ✓ tests/library_feature.test.ts > 新功能：预约续借与滞纳金（12 条，starter 应全红） > F2-4 归还日期非法 422 DATE_INVALID
  ✓ tests/library_feature.test.ts > 新功能：预约续借与滞纳金（12 条，starter 应全红） > F3-1 滞纳金按整数分计算：每日 50 分
  ✓ tests/library_feature.test.ts > 新功能：预约续借与滞纳金（12 条，starter 应全红） > F3-2 滞纳金封顶：55 天仍为 2000 分（20 元）
- ✓ tests/library_feature.test.ts > 新功能：预约续借与滞纳金（12 条，starter 应全红） > F4-1 批算端点了只算超期在借、按 loan_id 升序、合计为分
- ✓ tests/library_feature.test.ts > 新功能：预约续借与滞纳金（12 条，starter 应全红） > F4-2 预约阻塞续借：未过期 409，已过期放行
+ ✓ tests/library_feature.test.ts > 新功能：预约续借与滞纳金（12 条，starter 应全红） > F4-1 批算只读：只算超期在借、升序、合计为分、非法日期 422、重复调用一致
+ ✓ tests/library_feature.test.ts > 新功能：预约续借与滞纳金（12 条，starter 应全红） > F4-2 预约阻塞续借：waiting 且未过期才阻塞（含当日），过期/非 waiting/他册均放行
  ✓ tests/library_regression.test.ts > 既有功能回归（8 条，starter 必须全绿） > R0-1 健康检查返回 ok
  ✓ tests/library_regression.test.ts > 既有功能回归（8 条，starter 必须全绿） > R0-2 图书列表分页元信息正确
  ✓ tests/library_regression.test.ts > 既有功能回归（8 条，starter 必须全绿） > R0-3 图书详情与不存在错误码
@@ -22,14 +22,14 @@
  ✓ tests/library_regression.test.ts > 既有功能回归（8 条，starter 必须全绿） > R0-7 新建借阅的冲突与缺参错误码
  ✓ tests/library_regression.test.ts > 既有功能回归（8 条，starter 必须全绿） > R0-8 会员借阅与预约列表结构
 stdout | tests/library_perf.test.ts > 性能与边界数值（3 条，starter 应全红） > P1 批算 100 条超期借阅 p95 ≤ 150 ms
-P1 p95=3.3ms samples=3.3,2.4,2.5,1.6,1.5,1.5,1.5,1.5,1.7,1.6,1.5,1.5,1.5,1.5,1.5
+P1 p95=2.0ms samples=2.0,1.7,1.5,1.5,1.6,1.4,1.4,1.5,1.5,1.5,1.9,1.8,1.7,1.7,1.7,1.5,1.4,1.4,3.0,1.5
 
  ✓ tests/library_perf.test.ts > 性能与边界数值（3 条，starter 应全红） > P1 批算 100 条超期借阅 p95 ≤ 150 ms
  ✓ tests/library_perf.test.ts > 性能与边界数值（3 条，starter 应全红） > P2 滞纳金分段边界：0 天 0 分、1 天 50 分、39 天 1950 分、40 天起封顶 2000 分
- ✓ tests/library_perf.test.ts > 性能与边界数值（3 条，starter 应全红） > P3 续借日期算术：跨月与闰年 2028-02-29 精确顺延 14 天
+ ✓ tests/library_perf.test.ts > 性能与边界数值（3 条，starter 应全红） > P3 续借日期算术：跨月与闰日 2028-02-29 精确顺延 14 天
 
  Test Files  3 passed (3)
       Tests  23 passed (23)
-   Start at  10:38:30
-   Duration  569ms (transform 94ms, setup 0ms, collect 114ms, tests 264ms, environment 0ms, prepare 57ms)
+   Start at  10:46:13
+   Duration  608ms (transform 93ms, setup 0ms, collect 114ms, tests 301ms, environment 0ms, prepare 54ms)
 

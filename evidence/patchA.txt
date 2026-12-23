@@ -1,21 +1,21 @@
 
  RUN  v2.1.8 /home/ubuntuuser/work/deliver_18707/library
 
- ✓ tests/library_feature.test.ts > 新功能：预约续借与滞纳金（12 条，starter 应全红） > F1-1 续借成功：到期日顺延 14 天、次数 +1、写审计
+ ✓ tests/library_feature.test.ts > 新功能：预约续借与滞纳金（12 条，starter 应全红） > F1-1 续借成功：到期日顺延 14 天、次数 +1、7 列齐全、写审计
  ✓ tests/library_feature.test.ts > 新功能：预约续借与滞纳金（12 条，starter 应全红） > F1-2 续借边界：可续 2 次，第 3 次 409 RENEW_LIMIT_REACHED
- ✓ tests/library_feature.test.ts > 新功能：预约续借与滞纳金（12 条，starter 应全红） > F1-3 续借错误码：不存在 404、已归还 409
- ✓ tests/library_feature.test.ts > 新功能：预约续借与滞纳金（12 条，starter 应全红） > F1-4 续借日期非法 422 DATE_INVALID
+ ✓ tests/library_feature.test.ts > 新功能：预约续借与滞纳金（12 条，starter 应全红） > F1-3 续借错误码：不存在 404、已归还 409（顺序先于次数满）、三条三键错误体
+ ✓ tests/library_feature.test.ts > 新功能：预约续借与滞纳金（12 条，starter 应全红） > F1-4 续借日期非法 422 DATE_INVALID（先于 404 判定）
  × tests/library_feature.test.ts > 新功能：预约续借与滞纳金（12 条，starter 应全红） > F2-1 归还超期 3 天：滞纳金 150 分、写 fines、册回 available、写审计
    → expected { days: 3, amount_cents: 200 } to deeply equal { days: 3, amount_cents: 150 }
- ✓ tests/library_feature.test.ts > 新功能：预约续借与滞纳金（12 条，starter 应全红） > F2-2 归还边界：到期日当日归还不产生滞纳金行
- ✓ tests/library_feature.test.ts > 新功能：预约续借与滞纳金（12 条，starter 应全红） > F2-3 归还错误码：不存在 404、重复归还 409
+ ✓ tests/library_feature.test.ts > 新功能：预约续借与滞纳金（12 条，starter 应全红） > F2-2 归还边界：到期日当日与提前归还都不产生滞纳金行
+ ✓ tests/library_feature.test.ts > 新功能：预约续借与滞纳金（12 条，starter 应全红） > F2-3 归还错误码：不存在 404、重复归还 409（含 message/field）
  ✓ tests/library_feature.test.ts > 新功能：预约续借与滞纳金（12 条，starter 应全红） > F2-4 归还日期非法 422 DATE_INVALID
  × tests/library_feature.test.ts > 新功能：预约续借与滞纳金（12 条，starter 应全红） > F3-1 滞纳金按整数分计算：每日 50 分
    → expected 100 to be 50 // Object.is equality
  ✓ tests/library_feature.test.ts > 新功能：预约续借与滞纳金（12 条，starter 应全红） > F3-2 滞纳金封顶：55 天仍为 2000 分（20 元）
- × tests/library_feature.test.ts > 新功能：预约续借与滞纳金（12 条，starter 应全红） > F4-1 批算端点了只算超期在借、按 loan_id 升序、合计为分
+ × tests/library_feature.test.ts > 新功能：预约续借与滞纳金（12 条，starter 应全红） > F4-1 批算只读：只算超期在借、升序、合计为分、非法日期 422、重复调用一致
    → expected [ Array(2) ] to deeply equal [ Array(2) ]
- ✓ tests/library_feature.test.ts > 新功能：预约续借与滞纳金（12 条，starter 应全红） > F4-2 预约阻塞续借：未过期 409，已过期放行
+ ✓ tests/library_feature.test.ts > 新功能：预约续借与滞纳金（12 条，starter 应全红） > F4-2 预约阻塞续借：waiting 且未过期才阻塞（含当日），过期/非 waiting/他册均放行
  ✓ tests/library_regression.test.ts > 既有功能回归（8 条，starter 必须全绿） > R0-1 健康检查返回 ok
  ✓ tests/library_regression.test.ts > 既有功能回归（8 条，starter 必须全绿） > R0-2 图书列表分页元信息正确
  ✓ tests/library_regression.test.ts > 既有功能回归（8 条，starter 必须全绿） > R0-3 图书详情与不存在错误码
@@ -25,12 +25,12 @@
  ✓ tests/library_regression.test.ts > 既有功能回归（8 条，starter 必须全绿） > R0-7 新建借阅的冲突与缺参错误码
  ✓ tests/library_regression.test.ts > 既有功能回归（8 条，starter 必须全绿） > R0-8 会员借阅与预约列表结构
 stdout | tests/library_perf.test.ts > 性能与边界数值（3 条，starter 应全红） > P1 批算 100 条超期借阅 p95 ≤ 150 ms
-P1 p95=2.4ms samples=1.9,2.4,2.3,1.8,1.5,1.4,1.4,1.4,1.5,1.4,1.4,1.4,1.6,1.5,1.4
+P1 p95=2.6ms samples=1.7,1.5,1.6,1.6,1.4,1.5,1.8,1.8,1.4,1.5,1.5,1.4,1.5,1.4,1.4,1.6,6.5,2.6,2.2,2.1
 
  ✓ tests/library_perf.test.ts > 性能与边界数值（3 条，starter 应全红） > P1 批算 100 条超期借阅 p95 ≤ 150 ms
  × tests/library_perf.test.ts > 性能与边界数值（3 条，starter 应全红） > P2 滞纳金分段边界：0 天 0 分、1 天 50 分、39 天 1950 分、40 天起封顶 2000 分
    → expected 100 to be 50 // Object.is equality
- ✓ tests/library_perf.test.ts > 性能与边界数值（3 条，starter 应全红） > P3 续借日期算术：跨月与闰年 2028-02-29 精确顺延 14 天
+ ✓ tests/library_perf.test.ts > 性能与边界数值（3 条，starter 应全红） > P3 续借日期算术：跨月与闰日 2028-02-29 精确顺延 14 天
 
 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
 
@@ -46,13 +46,13 @@ AssertionError: expected { days: 3, amount_cents: 200 } to deeply equal { days: 
     "days": 3,
   }
 
- ❯ tests/library_feature.test.ts:54:27
-     52|     expect(res.status).toBe(200)
-     53|     expect(res.body.loan.returned_at).toBe('2026-02-22')
-     54|     expect(res.body.fine).toEqual({ days: 3, amount_cents: 150 })
+ ❯ tests/library_feature.test.ts:71:27
+     69|     expect(res.body.loan.returned_at).toBe('2026-02-22')
+     70|     expect(Object.keys(res.body.loan).sort()).toEqual(LOAN_KEYS)
+     71|     expect(res.body.fine).toEqual({ days: 3, amount_cents: 150 })
        |                           ^
-     55|     expect(res.body.fine_id).toBeGreaterThan(0)
-     56|     const copy = db.prepare('SELECT status FROM copies WHERE id = 3').…
+     72|     expect(res.body.fine_id).toBeGreaterThan(0)
+     73|     const copy = db.prepare('SELECT status FROM copies WHERE id = 3').…
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
 
@@ -65,17 +65,17 @@ AssertionError: expected 100 to be 50 // Object.is equality
 - 50
 + 100
 
- ❯ tests/library_feature.test.ts:96:40
-     94|     expect(res.status).toBe(200)
-     95|     expect(res.body.fine.days).toBe(1)
-     96|     expect(res.body.fine.amount_cents).toBe(50)
+ ❯ tests/library_feature.test.ts:126:40
+    124|     expect(res.status).toBe(200)
+    125|     expect(res.body.fine.days).toBe(1)
+    126|     expect(res.body.fine.amount_cents).toBe(50)
        |                                        ^
-     97|     expect(Number.isInteger(res.body.fine.amount_cents)).toBe(true)
-     98|     expect(typeof res.body.fine.amount_cents).toBe('number')
+    127|     expect(Number.isInteger(res.body.fine.amount_cents)).toBe(true)
+    128|     expect(typeof res.body.fine.amount_cents).toBe('number')
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
 
- FAIL  tests/library_feature.test.ts > 新功能：预约续借与滞纳金（12 条，starter 应全红） > F4-1 批算端点了只算超期在借、按 loan_id 升序、合计为分
+ FAIL  tests/library_feature.test.ts > 新功能：预约续借与滞纳金（12 条，starter 应全红） > F4-1 批算只读：只算超期在借、升序、合计为分、非法日期 422、重复调用一致
 AssertionError: expected [ Array(2) ] to deeply equal [ Array(2) ]
 
 - Expected
@@ -95,13 +95,13 @@ AssertionError: expected [ Array(2) ] to deeply equal [ Array(2) ]
     },
   ]
 
- ❯ tests/library_feature.test.ts:114:28
-    112|     expect(res.status).toBe(200)
-    113|     expect(res.body.returned_on).toBe('2026-03-02')
-    114|     expect(res.body.items).toEqual([
+ ❯ tests/library_feature.test.ts:144:28
+    142|     expect(res.status).toBe(200)
+    143|     expect(res.body.returned_on).toBe('2026-03-02')
+    144|     expect(res.body.items).toEqual([
        |                            ^
-    115|       { loan_id: 3, days: 11, amount_cents: 550 },
-    116|       { loan_id: 4, days: 6, amount_cents: 300 },
+    145|       { loan_id: 3, days: 11, amount_cents: 550 },
+    146|       { loan_id: 4, days: 6, amount_cents: 300 },
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
 
@@ -114,18 +114,18 @@ AssertionError: expected 100 to be 50 // Object.is equality
 - 50
 + 100
 
- ❯ tests/library_perf.test.ts:55:19
-     53|     for (const [days, cents] of table) {
-     54|       const got = calcFine(days)
-     55|       expect(got).toBe(cents)
+ ❯ tests/library_perf.test.ts:57:19
+     55|     for (const [days, cents] of table) {
+     56|       const got = calcFine(days)
+     57|       expect(got).toBe(cents)
        |                   ^
-     56|       expect(Number.isInteger(got)).toBe(true)
-     57|     }
+     58|       expect(Number.isInteger(got)).toBe(true)
+     59|     }
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
 
  Test Files  2 failed | 1 passed (3)
       Tests  4 failed | 19 passed (23)
-   Start at  10:38:26
-   Duration  577ms (transform 99ms, setup 0ms, collect 116ms, tests 275ms, environment 0ms, prepare 52ms)
+   Start at  10:46:09
+   Duration  636ms (transform 99ms, setup 0ms, collect 122ms, tests 320ms, environment 0ms, prepare 54ms)
 

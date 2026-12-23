@@ -22,7 +22,7 @@ python3 rubric/verify_delivery.py            # 7 组跑完打 RESULT: PASS（约
 | alt1（SQL `date/julianday` 等价实现） | 23 绿 | `23 passed (23)` |
 | alt2（BigInt + `Date.UTC` 等价实现） | 23 绿 | `23 passed (23)` |
 | e2e（Chromium headless） | 6 绿 | `6 passed (4.2 s)` |
-| 性能 P1 | p95 ≤ 150 ms | **p95 = 3.7 ms**（15 次采样） |
+| 性能 P1 | p95 ≤ 150 ms | **p95 = 1.8 ms**（1 次预热 + 20 次采样） |
 
 ## 2. 目录结构
 
@@ -73,4 +73,4 @@ python3 rubric/score.py .work/library --e2e                       # 折 100 分 
 - 滞纳金 `50 分/天`、封顶 `2000 分`，**整数分**；0 天不写 `fines` 行、`fine_id = null`。
 - 预约阻塞：`status='waiting'` 且 `expires_at >= 操作日`（含当日）。
 - 错误体固定 `{code, message, field}` 三键，错误码与 `field` 在需求正文第 3–5 节逐条列明。
-- 性能：100 条超期批算 p95 ≤ 150 ms（单进程、连续 15 次采样）。
+- 性能：100 条超期批算 p95 ≤ 150 ms（单进程、1 次预热后 20 次采样）。

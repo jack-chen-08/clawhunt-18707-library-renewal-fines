@@ -23,10 +23,12 @@ describe('性能与边界数值（3 条，starter 应全红）', () => {
     })
     tx()
 
+    // 1 次预热丢弃（让 JIT/预编译语句先热起来），再取 20 次样本的 p95
+    await request(app).post('/api/fines/batch').send({ returned_on: '2026-03-20' })
     const samples: number[] = []
     let count = 0
     let totalCents = 0
-    for (let run = 0; run < 15; run += 1) {
+    for (let run = 0; run < 20; run += 1) {
       const t0 = performance.now()
       const res = await request(app).post('/api/fines/batch').send({ returned_on: '2026-03-20' })
       samples.push(performance.now() - t0)
@@ -57,7 +59,7 @@ describe('性能与边界数值（3 条，starter 应全红）', () => {
     }
   })
 
-  it('P3 续借日期算术：跨月与闰年 2028-02-29 精确顺延 14 天', async () => {
+  it('P3 续借日期算术：跨月与闰日 2028-02-29 精确顺延 14 天', async () => {
     const { app } = await makeApp()
     const first = await request(app).post('/api/loans/1/renew').send({ on_date: '2026-02-20' })
     expect(first.status).toBe(200)
@@ -65,13 +67,13 @@ describe('性能与边界数值（3 条，starter 应全红）', () => {
 
     const created = await request(app)
       .post('/api/loans')
-      .send({ copy_id: 20, member_id: 1, borrowed_on: '2028-01-20' })
+      .send({ copy_id: 20, member_id: 1, borrowed_on: '2028-01-30' })
     expect(created.status).toBe(201)
-    expect(created.body.loan.due_at).toBe('2028-02-19')
+    expect(created.body.loan.due_at).toBe('2028-02-29')
     const leap = await request(app)
       .post(`/api/loans/${created.body.loan.id}/renew`)
-      .send({ on_date: '2028-02-20' })
+      .send({ on_date: '2028-03-01' })
     expect(leap.status).toBe(200)
-    expect(leap.body.loan.due_at).toBe('2028-03-04')
+    expect(leap.body.loan.due_at).toBe('2028-03-14')
   })
 })

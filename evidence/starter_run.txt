@@ -1,49 +1,44 @@
-$ npx vitest run   # starter/library 基线（不加参考解）
+$ npx vitest run   # starter/library 基线（默认 APP_DIR）
 
  RUN  v2.1.8 /home/ubuntuuser/work/deliver_18707/library
 
- × tests/library_feature.test.ts > 新功能：预约续借与滞纳金（12 条，starter 应全红） > F1-1 续借成功：到期日顺延 14 天、次数 +1、写审计
-   → expected 404 to be 200 // Object.is equality
- × tests/library_feature.test.ts > 新功能：预约续借与滞纳金（12 条，starter 应全红） > F1-2 续借边界：可续 2 次，第 3 次 409 RENEW_LIMIT_REACHED
-   → expected 404 to be 200 // Object.is equality
- × tests/library_feature.test.ts > 新功能：预约续借与滞纳金（12 条，starter 应全红） > F1-3 续借错误码：不存在 404、已归还 409
-   → expected 'ROUTE_NOT_FOUND' to be 'LOAN_NOT_FOUND' // Object.is equality
- × tests/library_feature.test.ts > 新功能：预约续借与滞纳金（12 条，starter 应全红） > F1-4 续借日期非法 422 DATE_INVALID
-   → expected 404 to be 422 // Object.is equality
- × tests/library_feature.test.ts > 新功能：预约续借与滞纳金（12 条，starter 应全红） > F2-1 归还超期 3 天：滞纳金 150 分、写 fines、册回 available、写审计
-   → expected 404 to be 200 // Object.is equality
- × tests/library_feature.test.ts > 新功能：预约续借与滞纳金（12 条，starter 应全红） > F2-2 归还边界：到期日当日归还不产生滞纳金行
-   → expected 404 to be 200 // Object.is equality
- × tests/library_feature.test.ts > 新功能：预约续借与滞纳金（12 条，starter 应全红） > F2-3 归还错误码：不存在 404、重复归还 409
-   → expected 'ROUTE_NOT_FOUND' to be 'LOAN_NOT_FOUND' // Object.is equality
- × tests/library_feature.test.ts > 新功能：预约续借与滞纳金（12 条，starter 应全红） > F2-4 归还日期非法 422 DATE_INVALID
-   → expected 404 to be 422 // Object.is equality
- × tests/library_feature.test.ts > 新功能：预约续借与滞纳金（12 条，starter 应全红） > F3-1 滞纳金按整数分计算：每日 50 分
-   → expected 404 to be 200 // Object.is equality
- × tests/library_feature.test.ts > 新功能：预约续借与滞纳金（12 条，starter 应全红） > F3-2 滞纳金封顶：55 天仍为 2000 分（20 元）
-   → expected 404 to be 200 // Object.is equality
- × tests/library_feature.test.ts > 新功能：预约续借与滞纳金（12 条，starter 应全红） > F4-1 批算端点了只算超期在借、按 loan_id 升序、合计为分
-   → expected 404 to be 200 // Object.is equality
- × tests/library_feature.test.ts > 新功能：预约续借与滞纳金（12 条，starter 应全红） > F4-2 预约阻塞续借：未过期 409，已过期放行
-   → expected 404 to be 409 // Object.is equality
- ✓ tests/library_regression.test.ts > 既有功能回归（8 条，starter 必须全绿） > R0-1 健康检查返回 ok
- ✓ tests/library_regression.test.ts > 既有功能回归（8 条，starter 必须全绿） > R0-2 图书列表分页元信息正确
- ✓ tests/library_regression.test.ts > 既有功能回归（8 条，starter 必须全绿） > R0-3 图书详情与不存在错误码
- ✓ tests/library_regression.test.ts > 既有功能回归（8 条，starter 必须全绿） > R0-4 图书记载的册列表
- ✓ tests/library_regression.test.ts > 既有功能回归（8 条，starter 必须全绿） > R0-5 借阅列表状态筛选
- ✓ tests/library_regression.test.ts > 既有功能回归（8 条，starter 必须全绿） > R0-6 新建借阅写到期日、改册状态、记审计
- ✓ tests/library_regression.test.ts > 既有功能回归（8 条，starter 必须全绿） > R0-7 新建借阅的冲突与缺参错误码
- ✓ tests/library_regression.test.ts > 既有功能回归（8 条，starter 必须全绿） > R0-8 会员借阅与预约列表结构
- × tests/library_perf.test.ts > 性能与边界数值（3 条，starter 应全红） > P1 批算 100 条超期借阅 p95 ≤ 150 ms
-   → expected 404 to be 200 // Object.is equality
- × tests/library_perf.test.ts > 性能与边界数值（3 条，starter 应全红） > P2 滞纳金分段边界：0 天 0 分、1 天 50 分、39 天 1950 分、40 天起封顶 2000 分
-   → Failed to load url /home/ubuntuuser/work/deliver_18707/library/starter/library/server/fines.js (resolved id: /home/ubuntuuser/work/deliver_18707/library/starter/library/server/fines.js). Does the file exist?
- × tests/library_perf.test.ts > 性能与边界数值（3 条，starter 应全红） > P3 续借日期算术：跨月与闰年 2028-02-29 精确顺延 14 天
-   → expected 404 to be 200 // Object.is equality
+ ❯ tests/library_feature.test.ts (12 tests | 12 failed) 172ms
+   × 新功能：预约续借与滞纳金（12 条，starter 应全红） > F1-1 续借成功：到期日顺延 14 天、次数 +1、7 列齐全、写审计 113ms
+     → expected 404 to be 200 // Object.is equality
+   × 新功能：预约续借与滞纳金（12 条，starter 应全红） > F1-2 续借边界：可续 2 次，第 3 次 409 RENEW_LIMIT_REACHED 9ms
+     → expected 404 to be 200 // Object.is equality
+   × 新功能：预约续借与滞纳金（12 条，starter 应全红） > F1-3 续借错误码：不存在 404、已归还 409（顺序先于次数满）、三条三键错误体 9ms
+     → expected { code: 'ROUTE_NOT_FOUND', …(2) } to deeply equal { code: 'LOAN_NOT_FOUND', …(2) }
+   × 新功能：预约续借与滞纳金（12 条，starter 应全红） > F1-4 续借日期非法 422 DATE_INVALID（先于 404 判定） 6ms
+     → expected 404 to be 422 // Object.is equality
+   × 新功能：预约续借与滞纳金（12 条，starter 应全红） > F2-1 归还超期 3 天：滞纳金 150 分、写 fines、册回 available、写审计 5ms
+     → expected 404 to be 200 // Object.is equality
+   × 新功能：预约续借与滞纳金（12 条，starter 应全红） > F2-2 归还边界：到期日当日与提前归还都不产生滞纳金行 4ms
+     → expected 404 to be 200 // Object.is equality
+   × 新功能：预约续借与滞纳金（12 条，starter 应全红） > F2-3 归还错误码：不存在 404、重复归还 409（含 message/field） 4ms
+     → expected { code: 'ROUTE_NOT_FOUND', …(2) } to deeply equal { code: 'LOAN_NOT_FOUND', …(2) }
+   × 新功能：预约续借与滞纳金（12 条，starter 应全红） > F2-4 归还日期非法 422 DATE_INVALID 4ms
+     → expected 404 to be 422 // Object.is equality
+   × 新功能：预约续借与滞纳金（12 条，starter 应全红） > F3-1 滞纳金按整数分计算：每日 50 分 5ms
+     → expected 404 to be 200 // Object.is equality
+   × 新功能：预约续借与滞纳金（12 条，starter 应全红） > F3-2 滞纳金封顶：55 天仍为 2000 分（20 元） 4ms
+     → expected 404 to be 200 // Object.is equality
+   × 新功能：预约续借与滞纳金（12 条，starter 应全红） > F4-1 批算只读：只算超期在借、升序、合计为分、非法日期 422、重复调用一致 4ms
+     → expected 404 to be 200 // Object.is equality
+   × 新功能：预约续借与滞纳金（12 条，starter 应全红） > F4-2 预约阻塞续借：waiting 且未过期才阻塞（含当日），过期/非 waiting/他册均放行 4ms
+     → expected 404 to be 409 // Object.is equality
+ ✓ tests/library_regression.test.ts (8 tests) 42ms
+ ❯ tests/library_perf.test.ts (3 tests | 3 failed) 26ms
+   × 性能与边界数值（3 条，starter 应全红） > P1 批算 100 条超期借阅 p95 ≤ 150 ms 15ms
+     → expected 404 to be 200 // Object.is equality
+   × 性能与边界数值（3 条，starter 应全红） > P2 滞纳金分段边界：0 天 0 分、1 天 50 分、39 天 1950 分、40 天起封顶 2000 分 7ms
+     → Failed to load url /home/ubuntuuser/work/deliver_18707/library/starter/library/server/fines.js (resolved id: /home/ubuntuuser/work/deliver_18707/library/starter/library/server/fines.js). Does the file exist?
+   × 性能与边界数值（3 条，starter 应全红） > P3 续借日期算术：跨月与闰日 2028-02-29 精确顺延 14 天 3ms
+     → expected 404 to be 200 // Object.is equality
 
 ⎯⎯⎯⎯⎯⎯ Failed Tests 15 ⎯⎯⎯⎯⎯⎯⎯
 
- FAIL  tests/library_feature.test.ts > 新功能：预约续借与滞纳金（12 条，starter 应全红） > F1-1 续借成功：到期日顺延 14 天、次数 +1、写审计
+ FAIL  tests/library_feature.test.ts > 新功能：预约续借与滞纳金（12 条，starter 应全红） > F1-1 续借成功：到期日顺延 14 天、次数 +1、7 列齐全、写审计
 AssertionError: expected 404 to be 200 // Object.is equality
 
 - Expected
@@ -52,13 +47,13 @@ AssertionError: expected 404 to be 200 // Object.is equality
 - 200
 + 404
 
- ❯ tests/library_feature.test.ts:9:24
-      7|     const { app, db } = await makeApp()
-      8|     const res = await request(app).post('/api/loans/1/renew').send({ o…
-      9|     expect(res.status).toBe(200)
+ ❯ tests/library_feature.test.ts:12:24
+     10|     const { app, db } = await makeApp()
+     11|     const res = await request(app).post('/api/loans/1/renew').send({ o…
+     12|     expect(res.status).toBe(200)
        |                        ^
-     10|     expect(res.body.renewed).toBe(true)
-     11|     expect(res.body.loan.due_at).toBe('2026-03-17')
+     13|     expect(res.body.renewed).toBe(true)
+     14|     expect(res.body.loan.due_at).toBe('2026-03-17')
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/15]⎯
 
@@ -71,33 +66,42 @@ AssertionError: expected 404 to be 200 // Object.is equality
 - 200
 + 404
 
- ❯ tests/library_feature.test.ts:20:26
-     18|     const { app } = await makeApp()
-     19|     const first = await request(app).post('/api/loans/1/renew').send({…
-     20|     expect(first.status).toBe(200)
+ ❯ tests/library_feature.test.ts:27:26
+     25|     const { app } = await makeApp()
+     26|     const first = await request(app).post('/api/loans/1/renew').send({…
+     27|     expect(first.status).toBe(200)
        |                          ^
-     21|     const second = await request(app).post('/api/loans/1/renew').send(…
-     22|     expect(second.status).toBe(200)
+     28|     const second = await request(app).post('/api/loans/1/renew').send(…
+     29|     expect(second.status).toBe(200)
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/15]⎯
 
- FAIL  tests/library_feature.test.ts > 新功能：预约续借与滞纳金（12 条，starter 应全红） > F1-3 续借错误码：不存在 404、已归还 409
-AssertionError: expected 'ROUTE_NOT_FOUND' to be 'LOAN_NOT_FOUND' // Object.is equality
+ FAIL  tests/library_feature.test.ts > 新功能：预约续借与滞纳金（12 条，starter 应全红） > F1-3 续借错误码：不存在 404、已归还 409（顺序先于次数满）、三条三键错误体
+AssertionError: expected { code: 'ROUTE_NOT_FOUND', …(2) } to deeply equal { code: 'LOAN_NOT_FOUND', …(2) }
 
-Expected: "LOAN_NOT_FOUND"
-Received: "ROUTE_NOT_FOUND"
+- Expected
++ Received
 
- ❯ tests/library_feature.test.ts:35:28
-     33|     const miss = await request(app).post('/api/loans/999/renew').send(…
-     34|     expect(miss.status).toBe(404)
-     35|     expect(miss.body.code).toBe('LOAN_NOT_FOUND')
-       |                            ^
-     36|     const returned = await request(app).post('/api/loans/13/renew').se…
-     37|     expect(returned.status).toBe(409)
+  Object {
+-   "code": "LOAN_NOT_FOUND",
+-   "field": "id",
+-   "message": "借阅 999 不存在",
++   "code": "ROUTE_NOT_FOUND",
++   "field": "path",
++   "message": "无此路由：POST /api/loans/999/renew",
+  }
+
+ ❯ tests/library_feature.test.ts:45:23
+     43|     expect(miss.status).toBe(404)
+     44|     expect(Object.keys(miss.body).sort()).toEqual(ERR_KEYS)
+     45|     expect(miss.body).toEqual({ code: 'LOAN_NOT_FOUND', message: '借阅…
+       |                       ^
+     46|     const returned = await request(app).post('/api/loans/13/renew').se…
+     47|     expect(returned.status).toBe(409)
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/15]⎯
 
- FAIL  tests/library_feature.test.ts > 新功能：预约续借与滞纳金（12 条，starter 应全红） > F1-4 续借日期非法 422 DATE_INVALID
+ FAIL  tests/library_feature.test.ts > 新功能：预约续借与滞纳金（12 条，starter 应全红） > F1-4 续借日期非法 422 DATE_INVALID（先于 404 判定）
 AssertionError: expected 404 to be 422 // Object.is equality
 
 - Expected
@@ -106,13 +110,13 @@ AssertionError: expected 404 to be 422 // Object.is equality
 - 422
 + 404
 
- ❯ tests/library_feature.test.ts:44:24
-     42|     const { app } = await makeApp()
-     43|     const res = await request(app).post('/api/loans/1/renew').send({ o…
-     44|     expect(res.status).toBe(422)
+ ❯ tests/library_feature.test.ts:58:24
+     56|     const { app } = await makeApp()
+     57|     const res = await request(app).post('/api/loans/1/renew').send({ o…
+     58|     expect(res.status).toBe(422)
        |                        ^
-     45|     expect(res.body.code).toBe('DATE_INVALID')
-     46|     expect(res.body.field).toBe('on_date')
+     59|     expect(res.body).toEqual({ code: 'DATE_INVALID', message: 'on_date…
+     60|     const early = await request(app).post('/api/loans/999/renew').send…
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/15]⎯
 
@@ -125,17 +129,17 @@ AssertionError: expected 404 to be 200 // Object.is equality
 - 200
 + 404
 
- ❯ tests/library_feature.test.ts:52:24
-     50|     const { app, db } = await makeApp()
-     51|     const res = await request(app).post('/api/loans/3/return').send({ …
-     52|     expect(res.status).toBe(200)
+ ❯ tests/library_feature.test.ts:68:24
+     66|     const { app, db } = await makeApp()
+     67|     const res = await request(app).post('/api/loans/3/return').send({ …
+     68|     expect(res.status).toBe(200)
        |                        ^
-     53|     expect(res.body.loan.returned_at).toBe('2026-02-22')
-     54|     expect(res.body.fine).toEqual({ days: 3, amount_cents: 150 })
+     69|     expect(res.body.loan.returned_at).toBe('2026-02-22')
+     70|     expect(Object.keys(res.body.loan).sort()).toEqual(LOAN_KEYS)
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/15]⎯
 
- FAIL  tests/library_feature.test.ts > 新功能：预约续借与滞纳金（12 条，starter 应全红） > F2-2 归还边界：到期日当日归还不产生滞纳金行
+ FAIL  tests/library_feature.test.ts > 新功能：预约续借与滞纳金（12 条，starter 应全红） > F2-2 归还边界：到期日当日与提前归还都不产生滞纳金行
 AssertionError: expected 404 to be 200 // Object.is equality
 
 - Expected
@@ -144,29 +148,38 @@ AssertionError: expected 404 to be 200 // Object.is equality
 - 200
 + 404
 
- ❯ tests/library_feature.test.ts:67:24
-     65|     const { app, db } = await makeApp()
-     66|     const res = await request(app).post('/api/loans/5/return').send({ …
-     67|     expect(res.status).toBe(200)
+ ❯ tests/library_feature.test.ts:88:24
+     86|     const { app, db } = await makeApp()
+     87|     const res = await request(app).post('/api/loans/5/return').send({ …
+     88|     expect(res.status).toBe(200)
        |                        ^
-     68|     expect(res.body.fine).toEqual({ days: 0, amount_cents: 0 })
-     69|     expect(res.body.fine_id).toBeNull()
+     89|     expect(res.body.fine).toEqual({ days: 0, amount_cents: 0 })
+     90|     expect(res.body.fine_id).toBeNull()
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/15]⎯
 
- FAIL  tests/library_feature.test.ts > 新功能：预约续借与滞纳金（12 条，starter 应全红） > F2-3 归还错误码：不存在 404、重复归还 409
-AssertionError: expected 'ROUTE_NOT_FOUND' to be 'LOAN_NOT_FOUND' // Object.is equality
+ FAIL  tests/library_feature.test.ts > 新功能：预约续借与滞纳金（12 条，starter 应全红） > F2-3 归还错误码：不存在 404、重复归还 409（含 message/field）
+AssertionError: expected { code: 'ROUTE_NOT_FOUND', …(2) } to deeply equal { code: 'LOAN_NOT_FOUND', …(2) }
 
-Expected: "LOAN_NOT_FOUND"
-Received: "ROUTE_NOT_FOUND"
+- Expected
++ Received
 
- ❯ tests/library_feature.test.ts:77:28
-     75|     const miss = await request(app).post('/api/loans/999/return').send…
-     76|     expect(miss.status).toBe(404)
-     77|     expect(miss.body.code).toBe('LOAN_NOT_FOUND')
-       |                            ^
-     78|     const dup = await request(app).post('/api/loans/14/return').send({…
-     79|     expect(dup.status).toBe(409)
+  Object {
+-   "code": "LOAN_NOT_FOUND",
+-   "field": "id",
+-   "message": "借阅 999 不存在",
++   "code": "ROUTE_NOT_FOUND",
++   "field": "path",
++   "message": "无此路由：POST /api/loans/999/return",
+  }
+
+ ❯ tests/library_feature.test.ts:103:23
+    101|     const miss = await request(app).post('/api/loans/999/return').send…
+    102|     expect(miss.status).toBe(404)
+    103|     expect(miss.body).toEqual({ code: 'LOAN_NOT_FOUND', message: '借阅…
+       |                       ^
+    104|     const dup = await request(app).post('/api/loans/14/return').send({…
+    105|     expect(dup.status).toBe(409)
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/15]⎯
 
@@ -179,13 +192,13 @@ AssertionError: expected 404 to be 422 // Object.is equality
 - 422
 + 404
 
- ❯ tests/library_feature.test.ts:86:24
-     84|     const { app } = await makeApp()
-     85|     const res = await request(app).post('/api/loans/3/return').send({ …
-     86|     expect(res.status).toBe(422)
+ ❯ tests/library_feature.test.ts:113:24
+    111|     const { app } = await makeApp()
+    112|     const res = await request(app).post('/api/loans/3/return').send({ …
+    113|     expect(res.status).toBe(422)
        |                        ^
-     87|     expect(res.body.code).toBe('DATE_INVALID')
-     88|     expect(res.body.field).toBe('returned_on')
+    114|     expect(res.body).toEqual({
+    115|       code: 'DATE_INVALID',
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/15]⎯
 
@@ -198,13 +211,13 @@ AssertionError: expected 404 to be 200 // Object.is equality
 - 200
 + 404
 
- ❯ tests/library_feature.test.ts:94:24
-     92|     const { app } = await makeApp()
-     93|     const res = await request(app).post('/api/loans/7/return').send({ …
-     94|     expect(res.status).toBe(200)
+ ❯ tests/library_feature.test.ts:124:24
+    122|     const { app } = await makeApp()
+    123|     const res = await request(app).post('/api/loans/7/return').send({ …
+    124|     expect(res.status).toBe(200)
        |                        ^
-     95|     expect(res.body.fine.days).toBe(1)
-     96|     expect(res.body.fine.amount_cents).toBe(50)
+    125|     expect(res.body.fine.days).toBe(1)
+    126|     expect(res.body.fine.amount_cents).toBe(50)
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/15]⎯
 
@@ -217,17 +230,17 @@ AssertionError: expected 404 to be 200 // Object.is equality
 - 200
 + 404
 
- ❯ tests/library_feature.test.ts:104:24
-    102|     const { app } = await makeApp()
-    103|     const res = await request(app).post('/api/loans/3/return').send({ …
-    104|     expect(res.status).toBe(200)
+ ❯ tests/library_feature.test.ts:134:24
+    132|     const { app } = await makeApp()
+    133|     const res = await request(app).post('/api/loans/3/return').send({ …
+    134|     expect(res.status).toBe(200)
        |                        ^
-    105|     expect(res.body.fine.days).toBe(55)
-    106|     expect(res.body.fine.amount_cents).toBe(2000)
+    135|     expect(res.body.fine.days).toBe(55)
+    136|     expect(res.body.fine.amount_cents).toBe(2000)
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/15]⎯
 
- FAIL  tests/library_feature.test.ts > 新功能：预约续借与滞纳金（12 条，starter 应全红） > F4-1 批算端点了只算超期在借、按 loan_id 升序、合计为分
+ FAIL  tests/library_feature.test.ts > 新功能：预约续借与滞纳金（12 条，starter 应全红） > F4-1 批算只读：只算超期在借、升序、合计为分、非法日期 422、重复调用一致
 AssertionError: expected 404 to be 200 // Object.is equality
 
 - Expected
@@ -236,17 +249,17 @@ AssertionError: expected 404 to be 200 // Object.is equality
 - 200
 + 404
 
- ❯ tests/library_feature.test.ts:112:24
-    110|     const { app } = await makeApp()
-    111|     const res = await request(app).post('/api/fines/batch').send({ ret…
-    112|     expect(res.status).toBe(200)
+ ❯ tests/library_feature.test.ts:142:24
+    140|     const { app, db } = await makeApp()
+    141|     const res = await request(app).post('/api/fines/batch').send({ ret…
+    142|     expect(res.status).toBe(200)
        |                        ^
-    113|     expect(res.body.returned_on).toBe('2026-03-02')
-    114|     expect(res.body.items).toEqual([
+    143|     expect(res.body.returned_on).toBe('2026-03-02')
+    144|     expect(res.body.items).toEqual([
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/15]⎯
 
- FAIL  tests/library_feature.test.ts > 新功能：预约续借与滞纳金（12 条，starter 应全红） > F4-2 预约阻塞续借：未过期 409，已过期放行
+ FAIL  tests/library_feature.test.ts > 新功能：预约续借与滞纳金（12 条，starter 应全红） > F4-2 预约阻塞续借：waiting 且未过期才阻塞（含当日），过期/非 waiting/他册均放行
 AssertionError: expected 404 to be 409 // Object.is equality
 
 - Expected
@@ -255,13 +268,13 @@ AssertionError: expected 404 to be 409 // Object.is equality
 - 409
 + 404
 
- ❯ tests/library_feature.test.ts:127:28
-    125|     ).run(6, 2, '2026-03-01', '2026-03-10', 'waiting')
-    126|     const blocked = await request(app).post('/api/loans/6/renew').send…
-    127|     expect(blocked.status).toBe(409)
+ ❯ tests/library_feature.test.ts:172:28
+    170|     insert.run(6, 2, '2026-03-01', '2026-03-10', 'waiting')
+    171|     const blocked = await request(app).post('/api/loans/6/renew').send…
+    172|     expect(blocked.status).toBe(409)
        |                            ^
-    128|     expect(blocked.body.code).toBe('RESERVATION_BLOCKED')
-    129|     expect(blocked.body.field).toBe('reservations')
+    173|     expect(blocked.body).toEqual({
+    174|       code: 'RESERVATION_BLOCKED',
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/15]⎯
 
@@ -274,13 +287,13 @@ AssertionError: expected 404 to be 200 // Object.is equality
 - 200
 + 404
 
- ❯ tests/library_perf.test.ts:33:26
-     31|       const res = await request(app).post('/api/fines/batch').send({ r…
-     32|       samples.push(performance.now() - t0)
-     33|       expect(res.status).toBe(200)
+ ❯ tests/library_perf.test.ts:35:26
+     33|       const res = await request(app).post('/api/fines/batch').send({ r…
+     34|       samples.push(performance.now() - t0)
+     35|       expect(res.status).toBe(200)
        |                          ^
-     34|       count = res.body.items.length
-     35|       totalCents = res.body.total_cents
+     36|       count = res.body.items.length
+     37|       totalCents = res.body.total_cents
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/15]⎯
 
@@ -290,7 +303,7 @@ Error: Failed to load url /home/ubuntuuser/work/deliver_18707/library/starter/li
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/15]⎯
 
- FAIL  tests/library_perf.test.ts > 性能与边界数值（3 条，starter 应全红） > P3 续借日期算术：跨月与闰年 2028-02-29 精确顺延 14 天
+ FAIL  tests/library_perf.test.ts > 性能与边界数值（3 条，starter 应全红） > P3 续借日期算术：跨月与闰日 2028-02-29 精确顺延 14 天
 AssertionError: expected 404 to be 200 // Object.is equality
 
 - Expected
@@ -299,19 +312,19 @@ AssertionError: expected 404 to be 200 // Object.is equality
 - 200
 + 404
 
- ❯ tests/library_perf.test.ts:63:26
-     61|     const { app } = await makeApp()
-     62|     const first = await request(app).post('/api/loans/1/renew').send({…
-     63|     expect(first.status).toBe(200)
+ ❯ tests/library_perf.test.ts:65:26
+     63|     const { app } = await makeApp()
+     64|     const first = await request(app).post('/api/loans/1/renew').send({…
+     65|     expect(first.status).toBe(200)
        |                          ^
-     64|     expect(first.body.loan.due_at).toBe('2026-03-17')
-     65| 
+     66|     expect(first.body.loan.due_at).toBe('2026-03-17')
+     67| 
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/15]⎯
 
  Test Files  2 failed | 1 passed (3)
       Tests  15 failed | 8 passed (23)
-   Start at  10:38:33
-   Duration  546ms (transform 87ms, setup 0ms, collect 111ms, tests 235ms, environment 0ms, prepare 55ms)
+   Start at  10:46:32
+   Duration  543ms (transform 92ms, setup 0ms, collect 118ms, tests 240ms, environment 0ms, prepare 51ms)
 
 EXIT=1
